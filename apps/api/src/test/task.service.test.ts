@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TaskService } from '../services/task.service.js';
 import { TaskRepository } from '../repositories/task.repository.js';
 import { BadRequestError, NotFoundError } from '../utils/errors.util.js';
-import { Task } from '../models/task.model.js';
+import { Task } from '@kitameraki/shared';
 
 describe('TaskService Unit Tests', () => {
     let taskService: TaskService;
@@ -18,8 +18,8 @@ describe('TaskService Unit Tests', () => {
         status: 'todo',
         tags: ['test'],
         assignee: {
-            assigneeId: '22222222-3333-4444-8555-666666666666',
-            assigneeName: 'Adele Vance',
+            Id: '22222222-3333-4444-8555-666666666666',
+            Name: 'Adele Vance',
         },
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
@@ -72,24 +72,24 @@ describe('TaskService Unit Tests', () => {
             };
             await expect(taskService.createTask(input)).rejects.toThrow(BadRequestError);
         });
-        it('harus menyimpan assigneeId dan assigneeName saat membuat task', async () => {
+        it('harus menyimpan assignee Id dan Name saat membuat task', async () => {
             const assigneeId = '22222222-3333-4444-8555-666666666666';
             const input = {
                 organizationId: mockOrgId,
                 title: 'Task dengan Assignee',
                 assignee: {
-                    assigneeId,
-                    assigneeName: 'Adele Vance',
+                    Id: assigneeId,
+                    Name: 'Adele Vance',
                 },
             };
             const result = await taskService.createTask(input);
-            expect(result.assignee?.assigneeId).toBe(assigneeId);
-            expect(result.assignee?.assigneeName).toBe('Adele Vance');
+            expect(result.assignee?.Id).toBe(assigneeId);
+            expect(result.assignee?.Name).toBe('Adele Vance');
             expect(mockRepo.create).toHaveBeenCalledWith(
                 expect.objectContaining({
                     assignee: {
-                        assigneeId,
-                        assigneeName: 'Adele Vance',
+                        Id: assigneeId,
+                        Name: 'Adele Vance',
                     },
                 })
             );
@@ -177,24 +177,24 @@ describe('TaskService Unit Tests', () => {
         it('harus bisa mengupdate dan menghapus assignee (null)', async () => {
             const updatedTask = {
                 ...mockTask,
-                assignee: { assigneeId: null, assigneeName: null },
+                assignee: { Id: null, Name: null },
             };
             (mockRepo.update as any).mockResolvedValue(updatedTask);
 
             const result = await taskService.updateTask(mockTaskId, mockOrgId, {
                 assignee: {
-                    assigneeId: null,
-                    assigneeName: null,
+                    Id: null,
+                    Name: null,
                 },
             });
 
-            expect(result.assignee?.assigneeId).toBeNull();
-            expect(result.assignee?.assigneeName).toBeNull();
+            expect(result.assignee?.Id).toBeNull();
+            expect(result.assignee?.Name).toBeNull();
             expect(mockRepo.update).toHaveBeenCalledWith(
                 mockTaskId,
                 mockOrgId,
                 expect.objectContaining({
-                    assignee: { assigneeId: null, assigneeName: null },
+                    assignee: { Id: null, Name: null },
                 })
             );
         });

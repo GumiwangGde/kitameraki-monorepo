@@ -3,5 +3,5 @@
   "ext": "ts,json",
   "ignore": ["dist", "node_modules", "src/**/*.test.ts"],
   "delay": 500,
-  "exec": "npm run clean && npm run build && func start"
+  "exec": "pnpm run clean && pnpm run build && func start"
 }

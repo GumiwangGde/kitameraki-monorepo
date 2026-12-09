@@ -16,7 +16,7 @@ import {
   SortableContext,
   rectSortingStrategy,
 } from '@dnd-kit/sortable';
-import type { FormFieldSetting } from '@/types';
+import type { FormFieldSetting } from '@kitameraki/shared';
 import { appTokens } from '@/styles';
 import { CanvasFieldItem } from './CanvasFieldItem';
 

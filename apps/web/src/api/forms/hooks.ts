@@ -1,5 +1,5 @@
 import { useAppToast } from "@/hooks";
-import type { FormFieldSetting, FormSetting } from "@/types";
+import type { FormFieldSetting, FormSetting } from '@kitameraki/shared';
 import { useMutation, useQuery, useQueryClient, type MutationFunctionContext } from "@tanstack/react-query";
 import { formSettingApi } from "./service";
 import { formOptions } from "./queryOptions";

@@ -1,4 +1,4 @@
-import type { TaskQueryParams } from "@/types";
+import type { TaskQueryParams } from "@kitameraki/shared";
 import { keepPreviousData, queryOptions } from "@tanstack/react-query";
 import { taskApi } from "./service";
 

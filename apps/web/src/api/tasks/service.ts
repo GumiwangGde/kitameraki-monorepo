@@ -6,7 +6,7 @@ import type {
   Task,
   TaskQueryParams,
   UpdateTaskDTO,
-} from '@/types/task';
+} from "@kitameraki/shared";
 
 export const taskApi = {
   async getTasks(
@@ -32,8 +32,8 @@ export const taskApi = {
     if (params?.tags && params.tags.length > 0) {
       cleanParams.tags = params.tags;
     }
-    if (params?.assignee?.assigneeName) {
-      cleanParams.assigneeName = params.assignee.assigneeName;
+    if (params?.assignee?.Name) {
+      cleanParams.Name = params.assignee.Name;
     }
     if (params?.sortBy) {
       cleanParams.sortBy = params.sortBy;

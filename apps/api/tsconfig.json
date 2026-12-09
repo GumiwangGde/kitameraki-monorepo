@@ -1,4 +1,5 @@
 {
+  "extends": "@kitameraki/tsconfig/base.json",
   "compilerOptions": {
     "module": "NodeNext",
     "target": "ES2022",
@@ -7,14 +8,8 @@
     "outDir": "dist",
     "rootDir": ".",
     "sourceMap": true,
-    "strict": true,
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true
   },
   "include": [
     "src/**/*"

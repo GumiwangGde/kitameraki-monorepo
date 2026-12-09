@@ -1,5 +1,5 @@
-import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query"
-import { graphService } from "./service"
+import { infiniteQueryOptions, queryOptions } from "@tanstack/react-query";
+import { graphService } from "./service";
 
 const graphKey = {
     all: ['graph'] as const,

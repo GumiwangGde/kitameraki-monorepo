@@ -1,5 +1,5 @@
-import { useInfiniteQuery } from "@tanstack/react-query"
-import { TenantUserInfiniteOptions } from "./queryOptions"
+import { useInfiniteQuery } from "@tanstack/react-query";
+import { TenantUserInfiniteOptions } from "./queryOptions";
 
 export const useTenantUsers = (pageSize = 10) => {
     const query = useInfiniteQuery(TenantUserInfiniteOptions(pageSize));

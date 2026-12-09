@@ -12,7 +12,7 @@ import {
   Add20Regular,
 } from '@fluentui/react-icons';
 import { useDraggable } from '@dnd-kit/core';
-import type { FieldType } from '@/types';
+import type { FieldType } from '@kitameraki/shared';
 import { FIELD_TYPE_METADATA } from '@/types';
 import { appTokens } from '@/styles';
 

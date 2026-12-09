@@ -1,4 +1,4 @@
-import type { FormFieldSetting } from "@/types";
+import type { FormFieldSetting } from '@kitameraki/shared';
 import { useTaskFormDialogStyles } from "./TaskFormDialog.style";
 import { Input, Text, Field } from "@fluentui/react-components";
 

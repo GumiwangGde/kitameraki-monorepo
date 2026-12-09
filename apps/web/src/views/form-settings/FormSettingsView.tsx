@@ -15,7 +15,7 @@ import {
 import { DndContext, DragOverlay } from '@dnd-kit/core';
 import { Palette, FormCanvas, PropertiesPanel } from '@/components/settings';
 import { useFormBuilder } from '@/hooks';
-import type { FieldType } from '@/types';
+import type { FieldType } from '@kitameraki/shared';
 import { FIELD_TYPE_METADATA } from '@/types';
 import { useFormSettingsViewStyle } from './FormSettingsView.style';
 

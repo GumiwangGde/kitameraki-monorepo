@@ -11,7 +11,7 @@ import {
   Spinner,
 } from '@fluentui/react-components';
 import { Delete20Regular, Warning16Regular } from '@fluentui/react-icons';
-import type { Task } from '@/types';
+import type { Task } from '@kitameraki/shared';
 import { useConfirmDialogStyles } from './ConfirmDeleteDialog.style';
 
 interface ConfirmDeleteDialogProps {

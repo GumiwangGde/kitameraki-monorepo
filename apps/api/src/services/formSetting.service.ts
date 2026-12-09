@@ -1,6 +1,6 @@
 import { FormSettingRepository, formSettingRepository } from '../repositories/formSetting.repository.js';
-import { FormSetting, FORM_SETTINGS_DOC_ID } from '../models/formSetting.model.js';
-import { SaveFormSettingSchema } from '../validators/formSetting.validator.js';
+import { FormSetting, FORM_SETTINGS_DOC_ID } from '@kitameraki/shared';
+import { SaveFormSettingSchema } from '@kitameraki/shared';
 import { validateWithZod } from '../validators/task.validator.js';
 import { BadRequestError } from '../utils/errors.util.js';
 

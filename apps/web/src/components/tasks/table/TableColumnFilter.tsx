@@ -13,11 +13,13 @@ interface ColumnFilterProps {
 
 export const ColumnFilter = ({ label, type, value, onChange, onClear }: ColumnFilterProps) => {
   const [localValue, setLocalValue] = useState(value);
+  const [prevValue, setPrevValue] = useState(value);
   const isActive = Boolean(value);
-
-  useEffect(() => {
+  
+  if (value !== prevValue) {
+    setPrevValue(value);
     setLocalValue(value);
-  }, [value]);
+  }
 
   useEffect(() => {
     if (type !== 'text' && type !== 'email') return;

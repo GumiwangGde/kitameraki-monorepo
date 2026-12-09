@@ -1,6 +1,7 @@
 import { useAppToast } from "@/hooks"
 import { useFormSettings } from "@/api/forms";
-import { FIELD_TYPE_METADATA, slugifyFieldKey, type FieldType, type FormFieldSetting } from "@/types";
+import type { FieldType, FormFieldSetting } from "@kitameraki/shared";
+import { FIELD_TYPE_METADATA, slugifyFieldKey } from "@/types"
 import { KeyboardSensor, PointerSensor, pointerWithin, rectIntersection, useSensor, useSensors, type CollisionDetection, type DragEndEvent, type DragStartEvent } from "@dnd-kit/core";
 import { arrayMove, sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import { useCallback, useState } from "react";

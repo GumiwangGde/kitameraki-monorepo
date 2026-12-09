@@ -1,5 +1,5 @@
 import { getFormSettingsContainer  } from '../config/cosmos.js';
-import { FormSetting, FORM_SETTINGS_DOC_ID } from '../models/formSetting.model.js';
+import { FormSetting, FORM_SETTINGS_DOC_ID } from '@kitameraki/shared';
 import { ignoreNotFound, toPatchOperations } from '../utils/cosmos.util.js';
 
 export class FormSettingRepository {

@@ -1,8 +1,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { TaskPriority, TaskStatus } from '@kitameraki/shared'
 import { randomUUID } from 'node:crypto';
 import { CosmosClient } from '@azure/cosmos';
-import { Task } from '../models/task.model.js';
+import { Task } from '@kitameraki/shared';
 
 const settingsPath = path.resolve('local.settings.json');
 if (fs.existsSync(settingsPath)) {
@@ -78,8 +79,8 @@ async function runSeed() {
         title: sample.title,
         description: `Deskripsi otomatis untuk task "${sample.title}". Dibuat untuk pengujian search, filter, dan pagination.`,
         dueDate: dueDate,
-        priority: sample.priority as any,
-        status: sample.status as any,
+        priority: sample.priority as TaskPriority,
+        status: sample.status as TaskStatus,
         tags: sample.tags,
         createdAt: now.toISOString(),
         updatedAt: now.toISOString(),
@@ -93,8 +94,12 @@ async function runSeed() {
     console.log(`\nSEEDING SELESAI! Berhasil memasukkan ${createdCount} data tasks.`);
     console.log(`Gunakan organizationId berikut di frontend:`);
     console.log(`   ${SEED_ORGANIZATION_ID}`);
-  } catch (error: any) {
-    console.error('\nGagal melakukan seeding:', error.message);
+  } catch (error: unknown) {
+    if (error instanceof Error) {
+      console.error(error.message);
+    } else {
+      console.error('Terjadi kesalahan yang tidak diketahui:', error);
+    }
   }
 }
 
