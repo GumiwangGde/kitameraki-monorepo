@@ -1,0 +1,36 @@
+export const appTokens = {
+  colors: {
+    brand: '#0F6CBD',
+    brandHover: '#115EA3',
+    brandPressed: '#0C5999',
+    brandLight: 'rgba(15, 108, 189, 0.12)',
+    brandFocus: '0 0 0 3px rgba(15, 108, 189, 0.12)',
+    danger: '#D13438',
+    dangerHover: '#B1282C',
+    dangerPressed: '#942125',
+    dangerLight: 'rgba(209, 52, 56, 0.08)',
+    dangerBorder: 'rgba(209, 52, 56, 0.12)',
+  },
+  radii: {
+    control: '8px',
+    badge: '8px',
+    card: '14px',
+    table: '16px',
+    dialog: '20px',
+    pill: '20px',
+    round: '50%',
+  },
+  shadows: {
+    card: '0 1px 3px rgba(0, 0, 0, 0.04)',
+    dialog: '0 20px 48px -8px rgba(0, 0, 0, 0.16), 0 4px 16px rgba(0, 0, 0, 0.04)',
+    brandButton: '0 1px 3px rgba(15, 108, 189, 0.25)',
+    brandButtonHover: '0 2px 6px rgba(15, 108, 189, 0.35)',
+    dangerButton: '0 1px 3px rgba(209, 52, 56, 0.25)',
+    dangerButtonHover: '0 2px 6px rgba(209, 52, 56, 0.35)',
+  },
+  transitions: {
+    fast: 'all 120ms ease',
+    normal: 'all 150ms ease',
+    interactive: 'all 150ms cubic-bezier(0.2, 0, 0, 1)',
+  },
+} as const;

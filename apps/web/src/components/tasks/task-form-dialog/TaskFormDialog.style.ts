@@ -1,0 +1,210 @@
+import { appTokens } from "@/styles";
+import { makeStyles, tokens } from "@fluentui/react-components";
+
+export const useTaskFormDialogStyles = makeStyles({
+    surface: {
+        maxWidth: '560px',
+        width: '100%',
+        boxSizing: 'border-box',
+        borderRadius: appTokens.radii.dialog,
+        padding: '24px 28px',
+        backgroundColor: tokens.colorNeutralBackground1,
+        border: `1px solid ${tokens.colorNeutralStroke2}`,
+        boxShadow: appTokens.shadows.dialog,
+        overflowX: 'hidden',
+        '@media (max-width: 600px)': {
+            padding: '20px 16px',
+            maxWidth: 'calc(100vw - 32px)',
+        },
+    },
+    title: {
+        fontSize: '20px',
+        fontWeight: tokens.fontWeightSemibold,
+        color: tokens.colorNeutralForeground1,
+        letterSpacing: '-0.01em',
+        lineHeight: '26px',
+        margin: '0 0 4px 0',
+    },
+    form: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '16px',
+        marginTop: '16px',
+        overflowX: 'hidden',
+        boxSizing: 'border-box',
+    },
+    row: {
+        display: 'flex',
+        gap: '12px',
+        width: '100%',
+        boxSizing: 'border-box',
+        '@media (max-width: 600px)': {
+            flexDirection: 'column',
+        },
+    },
+    field: {
+        width: '100%',
+        boxSizing: 'border-box',
+        '& label': {
+            fontSize: '13px',
+            fontWeight: tokens.fontWeightMedium,
+            color: tokens.colorNeutralForeground2,
+            marginBottom: '4px',
+        },
+    },
+    rowField: {
+        flexGrow: 1,
+        flexBasis: 0,
+        minWidth: 0,
+        width: '100%',
+        boxSizing: 'border-box',
+        '& label': {
+            fontSize: '13px',
+            fontWeight: tokens.fontWeightMedium,
+            color: tokens.colorNeutralForeground2,
+            marginBottom: '4px',
+        },
+    },
+    input: {
+        width: '100%',
+        minWidth: '0px',
+        height: '36px',
+        minHeight: '36px',
+        borderRadius: appTokens.radii.control,
+        backgroundColor: tokens.colorNeutralBackground1,
+        border: `1px solid ${tokens.colorNeutralStroke2}`,
+        transition: appTokens.transitions.normal,
+        boxSizing: 'border-box',
+        ':after': {
+            display: 'none',
+        },
+        ':hover': {
+            border: `1px solid ${tokens.colorNeutralStroke1}`,
+        },
+        ':focus-within': {
+            border: `1px solid ${appTokens.colors.brand}`,
+            boxShadow: appTokens.colors.brandFocus,
+        },
+    },
+    textarea: {
+        width: '100%',
+        minWidth: '0px',
+        borderRadius: appTokens.radii.control,
+        backgroundColor: tokens.colorNeutralBackground1,
+        border: `1px solid ${tokens.colorNeutralStroke2}`,
+        transition: appTokens.transitions.normal,
+        boxSizing: 'border-box',
+        ':after': {
+            display: 'none',
+        },
+        ':hover': {
+            border: `1px solid ${tokens.colorNeutralStroke1}`,
+        },
+        ':focus-within': {
+            border: `1px solid ${appTokens.colors.brand}`,
+            boxShadow: appTokens.colors.brandFocus,
+        },
+    },
+    dropdown: {
+        width: '100%',
+        minWidth: '0px',
+        height: '36px',
+        minHeight: '36px',
+        borderRadius: appTokens.radii.control,
+        backgroundColor: tokens.colorNeutralBackground1,
+        border: `1px solid ${tokens.colorNeutralStroke2}`,
+        transition: appTokens.transitions.normal,
+        boxSizing: 'border-box',
+        ':after': {
+            display: 'none',
+        },
+        ':hover': {
+            backgroundColor: tokens.colorNeutralBackground1Hover,
+            border: `1px solid ${tokens.colorNeutralStroke1}`,
+        },
+        ':focus-within': {
+            border: `1px solid ${appTokens.colors.brand}`,
+            boxShadow: appTokens.colors.brandFocus,
+        },
+    },
+    customFieldsSection: {
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '12px',
+        paddingTop: '16px',
+        borderTop: `1px solid ${tokens.colorNeutralStroke2}`,
+        marginTop: '4px',
+        width: '100%',
+        boxSizing: 'border-box',
+    },
+    sectionHeader: {
+        display: 'flex',
+        alignItems: 'center',
+        marginBottom: '2px',
+    },
+    sectionTitle: {
+        color: tokens.colorNeutralForeground2,
+    },
+    actions: {
+        marginTop: '24px',
+        display: 'flex',
+        justifyContent: 'flex-end',
+        gap: '10px',
+        '@media (max-width: 480px)': {
+            flexDirection: 'column-reverse',
+            '& button': {
+                width: '100%',
+            },
+        },
+    },
+    cancelButton: {
+        height: '36px',
+        padding: '0 16px',
+        borderRadius: appTokens.radii.control,
+        backgroundColor: tokens.colorNeutralBackground2,
+        border: `1px solid ${tokens.colorNeutralStroke2}`,
+        color: tokens.colorNeutralForeground1,
+        fontWeight: tokens.fontWeightMedium,
+        fontSize: tokens.fontSizeBase300,
+        transition: appTokens.transitions.interactive,
+        ':hover': {
+            backgroundColor: tokens.colorNeutralBackground1Hover,
+            border: `1px solid ${tokens.colorNeutralStroke1}`,
+            color: tokens.colorNeutralForeground1,
+        },
+        ':active': {
+            transform: 'scale(0.98)',
+            backgroundColor: tokens.colorNeutralBackground2Pressed,
+        },
+        ':focus-visible': {
+            outline: 'none',
+            boxShadow: `0 0 0 2px ${appTokens.colors.brand}`,
+        },
+    },
+    submitButton: {
+        height: '36px',
+        padding: '0 20px',
+        backgroundColor: appTokens.colors.brand,
+        color: '#ffffff',
+        borderRadius: appTokens.radii.control,
+        border: 'none',
+        fontWeight: tokens.fontWeightSemibold,
+        fontSize: tokens.fontSizeBase300,
+        boxShadow: appTokens.shadows.brandButton,
+        transition: appTokens.transitions.interactive,
+        ':hover': {
+            backgroundColor: appTokens.colors.brandHover,
+            color: '#ffffff',
+            boxShadow: appTokens.shadows.brandButtonHover,
+        },
+        ':active': {
+            backgroundColor: appTokens.colors.brandPressed,
+            color: '#ffffff',
+            transform: 'scale(0.98)',
+        },
+        ':focus-visible': {
+            outline: 'none',
+            boxShadow: '0 0 0 2px rgba(15, 108, 189, 0.4)',
+        },
+    },
+})
