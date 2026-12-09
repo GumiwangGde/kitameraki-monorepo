@@ -32,6 +32,9 @@ export const taskApi = {
     if (params?.tags && params.tags.length > 0) {
       cleanParams.tags = params.tags;
     }
+    if (params?.assignee?.assigneeName) {
+      cleanParams.assigneeName = params.assignee.assigneeName;
+    }
     if (params?.sortBy) {
       cleanParams.sortBy = params.sortBy;
     }

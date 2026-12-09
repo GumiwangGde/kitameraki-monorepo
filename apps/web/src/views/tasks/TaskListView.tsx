@@ -30,6 +30,10 @@ const INITIAL_FILTERS = {
   priority: undefined as TaskPriority | undefined,
   dueDate: undefined as string | undefined,
   tags: undefined as string | undefined,
+  assignee: {
+    assigneeId: undefined as string | undefined,
+    assigneeName: undefined as string | undefined
+  },
   sortBy: 'createdAt' as TaskSortField,
   sortOrder: 'desc' as TaskSortOrder,
 }
@@ -69,6 +73,7 @@ export const TaskListView = ({
       if (key === 'priority') next.priority = (value as TaskPriority) || undefined;
       if (key === 'dueDate') next.dueDate = value || undefined;
       if (key === 'tags') next.tags = value || undefined;
+      if (key === 'assignee') next.assignee = { ...prev.assignee, assigneeName: value || undefined };
       return next;
     });
   }, []);

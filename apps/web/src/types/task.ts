@@ -44,8 +44,10 @@ export interface Task {
   priority?: TaskPriority;
   status: TaskStatus;
   tags?: string[];
-  assigneeId?: string;
-  assigneeName?: string;
+  assignee?: {
+    assigneeId?: string | null;
+    assigneeName?: string | null;
+  },
   customFields?: Record<string, unknown>;
   createdAt?: string;
   updatedAt?: string;
@@ -60,8 +62,10 @@ export interface CreateTaskDTO {
   priority?: TaskPriority;
   status?: TaskStatus;
   tags?: string[];
-  assigneeId?: string | null;
-  assigneeName?: string | null;
+  assignee?: {
+    assigneeId?: string | null;
+    assigneeName?: string | null;
+  },
   customFields?: Record<string, unknown>;
 }
 
@@ -77,8 +81,10 @@ export interface TaskQueryParams {
   priority?: TaskPriority;
   dueDate?: string;
   tags?: string;
-  assigneeId?: string | null;
-  assigneeName?: string | null;
+  assignee?: {
+    assigneeId?: string | null,
+    assigneeName?: string | null,
+  }
   sortBy?: TaskSortField;
   sortOrder?: TaskSortOrder;
   page?: number;

@@ -105,9 +105,14 @@ export const TableColumn = ({
                 )}
 
                 {isVisible('assignee') && (
-                    <TableHeaderCell className={styles.tableHeaderCell}>
-                        Penerima Tugas
-                    </TableHeaderCell>
+                    <FilterableHeaderCell
+                        label="assignee"
+                        type="text"
+                        className={`${styles.tableHeaderCell} ${styles.thAssignee}`}
+                        value={columnFilters?.assignee || ''}
+                        onChange={(val) => onColumnFilterChange?.('assignee', val)}
+                        onClear={() => onColumnFilterChange?.('assignee', undefined)}
+                    />
                 )}
 
                 {/* Kolom Custom Fields Dinamis */}

@@ -138,7 +138,7 @@ export const TaskTableRow = ({
 
             {isVisible('assignee') && (
                 <TableCell className={styles.tableCell}>
-                    <TableCellLayout>{task.assigneeName || '-'}</TableCellLayout>
+                    <TableCellLayout>{task.assignee?.assigneeName || '-'}</TableCellLayout>
                 </TableCell>
             )}
 

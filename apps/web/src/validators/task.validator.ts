@@ -5,8 +5,10 @@ export const TaskFormSchema = z.object({
     description: z.string().optional().default(''),
     status: z.enum(['todo', 'in-progress', 'completed']),
     priority: z.enum(['low', 'medium', 'high']),
-    assigneeId: z.uuid({ message: 'assigneeId harus berupa format UUID yang valid' }).nullable().optional(),
-    assigneeName: z.string().trim().min(1, { message: 'Nama assignee tidak boleh kosong' }).nullable().optional(),
+    assignee: z.object({
+        assigneeId: z.uuid({ message: 'assigneeId harus berupa format UUID yang valid' }).nullable().optional(),
+        assigneeName: z.string().trim().min(1, { message: 'Nama assignee tidak boleh kosong' }).nullable().optional(),
+    }).optional(),
 });
 
 export type TaskFormInput = z.infer<typeof TaskFormSchema>;

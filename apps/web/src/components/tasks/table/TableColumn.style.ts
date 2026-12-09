@@ -17,6 +17,7 @@ export const useTableColumnStyles = makeStyles({
     thPriority: { width: '110px' },
     thDueDate: { width: '150px' },
     thTags: { width: '160px' },
+    thAssignee: { width: '120px' },
     thCustomField: { width: '140px' },
     thActions: { width: '90px', textAlign: 'right' },
 });

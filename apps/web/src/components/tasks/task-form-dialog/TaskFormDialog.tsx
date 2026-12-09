@@ -59,8 +59,8 @@ const TaskFormContent = ({
     priority: (taskToEdit?.priority || 'medium') as TaskPriority,
     dueDate: taskToEdit?.dueDate ? taskToEdit.dueDate.substring(0, 10) : '',
     tagsInput: taskToEdit?.tags ? taskToEdit.tags.join(', ') : '',
-    assigneeId: taskToEdit?.assigneeId ?? null as string | null,
-    assigneeName: taskToEdit?.assigneeName ?? null as string | null,
+    assigneeId: taskToEdit?.assignee?.assigneeId ?? null,
+    assigneeName: taskToEdit?.assignee?.assigneeName ?? null,
   });
 
   const [customFields, setCustomFields] = useState<Record<string, string>>(() => {
@@ -108,6 +108,10 @@ const TaskFormContent = ({
       description: formData.description,
       status: formData.status,
       priority: formData.priority,
+      assignee: {
+        assigneeId: formData.assigneeId,
+        assigneeName: formData.assigneeName
+      }
     });
 
     const validationErrors: Record<string, string> = {};
@@ -161,8 +165,10 @@ const TaskFormContent = ({
         tags: parsedTags.length > 0 ? parsedTags : [],
         organizationId: taskToEdit?.organizationId || '',
         customFields: Object.keys(cleanedCustomFields).length > 0 ? cleanedCustomFields : undefined,
-        assigneeId: formData.assigneeId,
-        assigneeName: formData.assigneeName,
+        assignee: {
+          assigneeId: formData.assigneeId,
+          assigneeName: formData.assigneeName,
+        },
       };
 
       await onSubmit(payload);
