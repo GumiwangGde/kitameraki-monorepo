@@ -14,7 +14,7 @@ import {
     tokens,
 } from '@fluentui/react-components';
 import { Settings16Regular } from '@fluentui/react-icons';
-import type { FormFieldSetting } from '@/types';
+import type { FormFieldSetting } from '@kitameraki/shared';
 import { useTableColumnStyles } from './TableColumn.style';
 import { FilterableHeaderCell } from './FilterableHeaderCell';
 

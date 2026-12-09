@@ -15,7 +15,7 @@ import {
 } from '@fluentui/react-icons';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import type { FormFieldSetting } from '@/types';
+import type { FormFieldSetting } from '@kitameraki/shared';
 import { FIELD_TYPE_METADATA } from '@/types';
 import { appTokens } from '@/styles';
 

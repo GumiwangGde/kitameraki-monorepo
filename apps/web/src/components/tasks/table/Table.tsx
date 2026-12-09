@@ -6,7 +6,7 @@ import {
     TableBody,
     Text,
 } from '@fluentui/react-components';
-import type { Task, TaskStatus, FormFieldSetting } from '@/types';
+import type { Task, TaskStatus, FormFieldSetting } from '@kitameraki/shared';
 import { TableColumn } from './TableColumn';
 import { TaskTableRow } from './TableRow';
 import { useTableStyles } from './Table.style';

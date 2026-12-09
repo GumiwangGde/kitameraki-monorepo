@@ -4,7 +4,7 @@ import type {
   FormFieldSetting,
   FormSetting,
   SaveFormSettingsDTO,
-} from '@/types';
+} from '@kitameraki/shared';
 
 export const formSettingApi = {
   async getFormSettings(

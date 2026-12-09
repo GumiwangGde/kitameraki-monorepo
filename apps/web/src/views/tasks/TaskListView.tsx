@@ -13,7 +13,7 @@ import type {
   TaskSortOrder,
   TaskStatus,
   UpdateTaskDTO,
-} from '@/types';
+} from '@kitameraki/shared';
 
 import { useTaskListViewStyles } from './TaskListView.style';
 
@@ -31,8 +31,8 @@ const INITIAL_FILTERS = {
   dueDate: undefined as string | undefined,
   tags: undefined as string | undefined,
   assignee: {
-    assigneeId: undefined as string | undefined,
-    assigneeName: undefined as string | undefined
+    Id: undefined as string | undefined,
+    Name: undefined as string | undefined
   },
   sortBy: 'createdAt' as TaskSortField,
   sortOrder: 'desc' as TaskSortOrder,
@@ -73,7 +73,7 @@ export const TaskListView = ({
       if (key === 'priority') next.priority = (value as TaskPriority) || undefined;
       if (key === 'dueDate') next.dueDate = value || undefined;
       if (key === 'tags') next.tags = value || undefined;
-      if (key === 'assignee') next.assignee = { ...prev.assignee, assigneeName: value || undefined };
+      if (key === 'assignee') next.assignee = { ...prev.assignee, Name: value || undefined };
       return next;
     });
   }, []);

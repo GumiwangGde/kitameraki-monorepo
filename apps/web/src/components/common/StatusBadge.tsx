@@ -1,5 +1,5 @@
 import { Badge } from '@fluentui/react-components';
-import type { TaskStatus } from '@/types';
+import type { TaskStatus } from '@kitameraki/shared';
 import { TASK_STATUS_METADATA } from '@/types';
 
 interface StatusBadgeProps {

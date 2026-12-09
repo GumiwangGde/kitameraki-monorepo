@@ -1,4 +1,4 @@
-import type { CreateTaskDTO, Task, TaskQueryParams, TaskStatus, UpdateTaskDTO } from "@/types";
+import type { CreateTaskDTO, Task, TaskQueryParams, TaskStatus, UpdateTaskDTO } from "@kitameraki/shared";
 import { useMutation, useQuery, useQueryClient, type MutationFunctionContext } from "@tanstack/react-query";
 import { useAppToast } from "@/hooks";
 import { taskApi } from "@/api";

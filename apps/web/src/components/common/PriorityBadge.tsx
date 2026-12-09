@@ -1,5 +1,5 @@
 import { Badge } from '@fluentui/react-components';
-import type { TaskPriority } from '@/types';
+import type { TaskPriority } from '@kitameraki/shared';
 import { TASK_PRIORITY_METADATA } from '@/types';
 
 interface PriorityBadgeProps {

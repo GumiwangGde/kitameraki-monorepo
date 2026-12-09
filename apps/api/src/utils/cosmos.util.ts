@@ -21,7 +21,7 @@ interface PatchOptions {
 }
 
 export function toPatchOperations(
-    updates: Record<string, any>,
+    updates: Record<string, unknown>,
     options: PatchOptions = {}
 ): PatchOperation[] {
     const { excludeKeys = ['id', 'organizationId'], trackUpdatedAt = true } = options;

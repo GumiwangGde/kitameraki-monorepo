@@ -1,5 +1,6 @@
-import type { ApiResponse, PaginatedUserDTO, TenantUsersParams } from "@/types"
-import { apiClient } from "../common/client"
+import type { ApiResponse } from "@kitameraki/shared";
+import type { PaginatedUserDTO, TenantUsersParams } from "@/types"; 
+import { apiClient } from "../common/client";
 import { ApiError } from "../common/errors";
 
 export const graphService = {

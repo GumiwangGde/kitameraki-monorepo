@@ -10,7 +10,7 @@ import {
   Button,
 } from '@fluentui/react-components';
 import { Delete20Regular, Dismiss20Regular } from '@fluentui/react-icons';
-import type { FormFieldSetting, FieldType } from '@/types';
+import type { FormFieldSetting, FieldType } from '@kitameraki/shared';
 import { FIELD_TYPE_OPTIONS } from '@/types';
 import { appTokens } from '@/styles';
 

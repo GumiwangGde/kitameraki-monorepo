@@ -1,4 +1,4 @@
-import type { TaskStatus } from '@/types';
+import type { TaskStatus } from '@kitameraki/shared';
 
 export const checkIsOverdue = (dateStr?: string, status?: TaskStatus): boolean => {
   if (!dateStr || status === 'completed') return false;

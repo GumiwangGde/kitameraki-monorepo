@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { FormSettingService } from '../services/formSetting.service.js';
 import { FormSettingRepository } from '../repositories/formSetting.repository.js';
 import { BadRequestError } from '../utils/errors.util.js';
-import { FormSetting, FormFieldSetting, FORM_SETTINGS_DOC_ID } from '../models/formSetting.model.js';
+import { FormSetting, FormFieldSetting, FORM_SETTINGS_DOC_ID } from '@kitameraki/shared';
 
 describe('FormSettingService Unit Tests (Part 2)', () => {
   let service: FormSettingService;

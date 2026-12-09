@@ -21,9 +21,9 @@ import type {
   CreateTaskDTO,
   UpdateTaskDTO,
   FormFieldSetting,
-} from '@/types';
+} from '@kitameraki/shared';
 import { TASK_PRIORITY_OPTIONS, TASK_STATUS_OPTIONS } from '@/types';
-import { TaskFormSchema } from '@/validators/task.validator';
+import { TaskFormSchema } from '@kitameraki/shared';
 import { useTaskFormDialogStyles } from './TaskFormDialog.style';
 import { CustomFieldSection } from './CustomFieldsSection';
 import { AssigneeField } from './AssigneeField';
@@ -59,8 +59,8 @@ const TaskFormContent = ({
     priority: (taskToEdit?.priority || 'medium') as TaskPriority,
     dueDate: taskToEdit?.dueDate ? taskToEdit.dueDate.substring(0, 10) : '',
     tagsInput: taskToEdit?.tags ? taskToEdit.tags.join(', ') : '',
-    assigneeId: taskToEdit?.assignee?.assigneeId ?? null,
-    assigneeName: taskToEdit?.assignee?.assigneeName ?? null,
+    assigneeId: taskToEdit?.assignee?.Id ?? null,
+    assigneeName: taskToEdit?.assignee?.Name ?? null,
   });
 
   const [customFields, setCustomFields] = useState<Record<string, string>>(() => {
@@ -77,7 +77,7 @@ const TaskFormContent = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleFieldChange = (field: string, value: any) => {
+  const handleFieldChange = (field: string, value: unknown) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field]) {
       setErrors((prev) => {
@@ -109,8 +109,8 @@ const TaskFormContent = ({
       status: formData.status,
       priority: formData.priority,
       assignee: {
-        assigneeId: formData.assigneeId,
-        assigneeName: formData.assigneeName
+        Id: formData.assigneeId,
+        Name: formData.assigneeName
       }
     });
 
@@ -166,8 +166,8 @@ const TaskFormContent = ({
         organizationId: taskToEdit?.organizationId || '',
         customFields: Object.keys(cleanedCustomFields).length > 0 ? cleanedCustomFields : undefined,
         assignee: {
-          assigneeId: formData.assigneeId,
-          assigneeName: formData.assigneeName,
+          Id: formData.assigneeId,
+          Name: formData.assigneeName,
         },
       };
 

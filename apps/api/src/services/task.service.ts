@@ -1,15 +1,15 @@
 import { randomUUID } from 'node:crypto';
 import { TaskRepository, taskRepository } from '../repositories/task.repository.js';
-import { Task } from '../models/task.model.js';
-import { PaginatedTasksDTO } from '../dtos/task.dto.js';
+import { Task } from '@kitameraki/shared';
+import { PaginatedTasksDTO } from '@kitameraki/shared';
 import { BadRequestError, NotFoundError } from '../utils/errors.util.js';
+import { validateWithZod } from '../validators/task.validator.js';
 import {
   CreateTaskSchema,
   UpdateTaskSchema,
   TaskFilterSchema,
   BulkDeleteTaskSchema,
-  validateWithZod,
-} from '../validators/task.validator.js';
+} from '@kitameraki/shared';
 
 export class TaskService {
   constructor(private readonly repo: TaskRepository = taskRepository) {}

@@ -3,7 +3,7 @@ import {
   tokens,
   Text,
 } from '@fluentui/react-components';
-import type { FieldType } from '@/types';
+import type { FieldType } from '@kitameraki/shared';
 import { appTokens } from '@/styles';
 import { PaletteItem } from './PaletteItem';
 

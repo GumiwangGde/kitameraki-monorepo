@@ -1,4 +1,4 @@
-import type { FieldType } from '@/types';
+import type { FieldType } from '@kitameraki/shared';
 import { formatDate, formatDateTime } from './date';
 
 export const formatCustomValue = (val: unknown, type: FieldType): string => {

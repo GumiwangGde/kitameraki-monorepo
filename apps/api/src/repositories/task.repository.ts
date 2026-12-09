@@ -1,7 +1,7 @@
 import { BulkOperationType, OperationInput, SqlParameter, SqlQuerySpec } from '@azure/cosmos';
 import { getTaskContainer } from '../config/cosmos.js';
-import { TaskQueryFilterDTO, PaginatedTasksDTO, UpdateTaskDTO } from '../dtos/task.dto.js';
-import { Task } from '../models/task.model.js';
+import { TaskQueryFilterDTO, PaginatedTasksDTO, UpdateTaskDTO } from '@kitameraki/shared';
+import { Task } from '@kitameraki/shared';
 import { ignoreNotFound, toPatchOperations } from '../utils/cosmos.util.js';
 
 const SORT_FIELD_MAP: Readonly<Record<string, string>> = Object.freeze({
@@ -9,7 +9,7 @@ const SORT_FIELD_MAP: Readonly<Record<string, string>> = Object.freeze({
     priority: 'c.priority',
     status: 'c.status',
     title: 'c.title',
-    assignee: 'c.assignee.assigneeName',
+    assignee: 'c.assignee.Name',
     createdAt: 'c.createdAt',
 });
 
@@ -108,11 +108,11 @@ export class TaskRepository {
             parameters.push({ name: '@search', value: search.trim() });
         }
         if (assigneeId) {
-            conditions.push('c.assignee.assigneeId = @assigneeId');
+            conditions.push('c.assignee.Id = @assigneeId');
             parameters.push({ name: '@assigneeId', value: assigneeId });
         }
         if (assigneeName && assigneeName.trim() !== '') {
-            conditions.push('CONTAINS(c.assignee.assigneeName, @assigneeName, true)');
+            conditions.push('CONTAINS(c.assignee.Name, @assigneeName, true)');
             parameters.push({ name: '@assigneeName', value: assigneeName.trim() });
         }
 

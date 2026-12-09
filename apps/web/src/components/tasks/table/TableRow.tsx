@@ -18,7 +18,7 @@ import {
     Warning16Regular,
 } from '@fluentui/react-icons';
 import { useTableRowStyles } from './TableRow.style';
-import type { Task, TaskStatus, FormFieldSetting } from '@/types';
+import type { Task, TaskStatus, FormFieldSetting } from '@kitameraki/shared';
 import { TASK_STATUS_OPTIONS } from '@/types';
 import { StatusBadge, PriorityBadge } from '@/components/common';
 import { formatDate, checkIsOverdue, formatCustomValue } from '@/utils';
@@ -138,7 +138,7 @@ export const TaskTableRow = ({
 
             {isVisible('assignee') && (
                 <TableCell className={styles.tableCell}>
-                    <TableCellLayout>{task.assignee?.assigneeName || '-'}</TableCellLayout>
+                    <TableCellLayout>{task.assignee?.Name || '-'}</TableCellLayout>
                 </TableCell>
             )}
 
